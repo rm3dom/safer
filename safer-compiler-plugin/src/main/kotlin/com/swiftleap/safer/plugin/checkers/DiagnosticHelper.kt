@@ -33,8 +33,8 @@ object UnsafeDiagnostics : KtDiagnosticsContainer() {
 
 object UnsafeErrorMessages : BaseDiagnosticRendererFactory() {
     override val MAP by KtDiagnosticFactoryToRendererMap("UnsafeErrors") { map ->
-        val _ = map.put(UnsafeDiagnostics.UNSAFE_FUNCTION_WARNING, "{0}", null)
-        val _ = map.put(UnsafeDiagnostics.UNSAFE_FUNCTION_ERROR, "{0}", null)
+        map.put(UnsafeDiagnostics.UNSAFE_FUNCTION_WARNING, "[UNSAFE_FUNCTION_WARNING] {0}", null)
+        map.put(UnsafeDiagnostics.UNSAFE_FUNCTION_ERROR, "[UNSAFE_FUNCTION_ERROR] {0}", null)
     }
 }
 

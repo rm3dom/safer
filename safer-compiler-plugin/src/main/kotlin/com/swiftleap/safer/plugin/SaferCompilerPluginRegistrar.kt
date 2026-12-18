@@ -3,10 +3,13 @@ package com.swiftleap.safer.plugin
 import com.swiftleap.safer.BuildInfo
 import com.swiftleap.safer.compilerProjectId
 import com.swiftleap.safer.plugin.checkers.UnsafeChecker
-import org.jetbrains.kotlin.cli.common.messages.getLogger
+import org.jetbrains.kotlin.cli.common.messages.CompilerMessageSeverity
 import org.jetbrains.kotlin.compiler.plugin.CompilerPluginRegistrar
 import org.jetbrains.kotlin.compiler.plugin.ExperimentalCompilerApi
 import org.jetbrains.kotlin.config.CompilerConfiguration
+import org.jetbrains.kotlin.config.MessageCollectorAccess
+import org.jetbrains.kotlin.config.messageCollector
+import org.jetbrains.kotlin.config.reportLog
 import org.jetbrains.kotlin.fir.extensions.FirExtensionRegistrar
 import org.jetbrains.kotlin.fir.extensions.FirExtensionRegistrarAdapter
 
@@ -36,15 +39,15 @@ internal class SaferCompilerPluginRegistrar : CompilerPluginRegistrar() {
      *
      * @param configuration The compiler configuration
      */
+    @OptIn(MessageCollectorAccess::class)
     override fun ExtensionStorage.registerExtensions(configuration: CompilerConfiguration) {
-        val logger = configuration.getLogger()
-
         if (!PluginConfiguration.unsafeEnabled) return
 
-        logger.log("Safer plugin registered")
+        configuration.reportLog("Safer plugin registered")
 
         if (KotlinVersion.CURRENT.toString() != BuildInfo.kotlinVersion) {
-            logger.warning(
+            configuration.messageCollector.report(
+                CompilerMessageSeverity.WARNING,
                 """
                 Safer compiler plugin requires Kotlin version ${BuildInfo.kotlinVersion} but ${KotlinVersion.CURRENT} was found.
                 This could break your build.
